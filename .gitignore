@@ -162,3 +162,10 @@ typings/
 ### Sass template
 .sass-cache/
 *.css.map
+
+
+
+# For the theme
+.cache
+.parcel-cache
+dist
