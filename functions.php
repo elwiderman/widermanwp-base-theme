@@ -1,2 +1,3 @@
 <?php
-/* the theme's functions are invoked here */
+// Register scripts and stylesheets
+require_once(get_template_directory().'/inc/enqueue-scripts.php');
