@@ -6,6 +6,7 @@
     1.3 For local dev use - `yarn watch`
     1.4 For prod build use - `yarn build`
     1.5 Use standard yarn commands for installing or removing package
+2. The directory `plugin` has a custom pluging called `plugin-dependency-manager` which needs to be moved to the `wp-content/plguins` directory and manages the dependencies of the wordpress plugins for the particular project
 
 ### Dev env specs
 
