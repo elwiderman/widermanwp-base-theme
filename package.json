@@ -1,39 +1,38 @@
 {
   "name": "adhq-theme",
   "version": "1.0.0",
-  "description": "wip",
+  "description": "Parcel bundler for the adhq theme",
   "main": "index.js",
+  "author": "Ajasra Das (das.ajasra@gmail.com)",
+  "license": "MIT",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "clean:output": "rimraf dist",
-    "watch": "yarn run clean:output && parcel watch src/js/app.js src/scss/app.scss --dist-dir dist/",
-    "build": "yarn run clean:output && parcel build src/js/app.js src/scss/app.scss --dist-dir dist/ --no-source-maps"
+    "clean:output": "rimraf .parcel-cache dist",
+    "watch": "yarn run clean:output && parcel watch",
+    "build": "yarn run clean:output && parcel build --no-source-maps"
   },
-  "repository": {
-    "type": "git",
-    "url": "git@adhqwiderman:AguadulceHQ/adhq-wp-theme.git"
-  },
+  "source": [
+    "src/js/app.js",
+    "src/js/home.js",
+    "src/scss/common.scss"
+  ],
   "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "@parcel/transformer-sass": "2.11.0",
-    "cz-conventional-changelog": "^3.3.0",
-    "git-cz": "^4.9.0",
-    "parcel": "^2.11.0",
+    "@parcel/runtime-browser-hmr": "^2.12.0",
+    "@parcel/transformer-sass": "^2.12.0",
+    "parcel": "^2.12.0",
     "parcel-namer-rewrite": "^2.10.3-rc.2",
     "parcel-reporter-bundle-manifest": "^1.0.0",
+    "parcel-resolver-ignore": "^2.2.0",
     "rimraf": "^5.0.5",
     "sass": "^1.69.7"
   },
-  "config": {
-    "commitizen": {
-      "path": "./node_modules/cz-conventional-changelog"
-    }
-  },
   "browserslist": "> 0.5%, last 2 versions, not dead",
   "targets": {
-    "main": false
+    "main": false,
+    "default": {
+      "distDir": "./dist"
+    }
   },
   "parcel-namer-rewrite": {
     "hashing": "always",
@@ -42,5 +41,17 @@
       "scss/(.*).css": "css/$1{.hash}.min.css",
       "(.*).js": "$1{.hash}.min.js"
     }
+  },
+  "parcelIgnore": [
+    "assets/fonts/*"
+  ],
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.3",
+    "domready": "^1.0.8",
+    "gsap": "^3.12.5",
+    "jquery": "^3.7.1",
+    "select2": "^4.1.0-rc.0",
+    "slick-carousel": "^1.8.1"
   }
 }
