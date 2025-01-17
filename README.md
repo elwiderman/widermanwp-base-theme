@@ -7,4 +7,3 @@
     2.3 For local dev use - `yarn watch`
     2.4 For prod build use - `yarn build`
     2.5 Use standard yarn commands for installing or removing packages
-    
