@@ -5,7 +5,7 @@
  * Version: 1.0.0
  * Author: El Widerman
  * License: GPL2+
- * Requires Plugins: woocommerce, regenerate-thumbnails, advanced-custom-fields-pro, query-monitor, safe-svg
+ * Requires Plugins: regenerate-thumbnails, advanced-custom-fields-pro, query-monitor, safe-svg
  */
 
 // Exit if accessed directly.
@@ -28,9 +28,9 @@ function register_plugin_dependencies() {
 
     // Register dependencies.
     add_filter( 'plugin_dependency_requirements', function( $dependencies ) {
-        $dependencies[] = array(
-            'slug'    => 'woocommerce',
-        );
+        // $dependencies[] = array(
+        //     'slug'    => 'woocommerce',
+        // );
 
         $dependencies[] = array(
             'slug'    => 'regenerate-thumbnails',

@@ -1,7 +1,20 @@
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-    <title><?php bloginfo('name'); ?> - <?php is_front_page() ? bloginfo('description') : wp_title(''); ?></title>
+    <title>
+        <?php 
+        // creating the site title
+        if (is_front_page()) :
+            bloginfo('name');
+            if (get_bloginfo('description')) :
+                echo ' - ';
+                bloginfo('description');
+            endif;
+        else :
+            wp_title('-', true, 'right');
+        endif;
+        ?>
+    </title>
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
