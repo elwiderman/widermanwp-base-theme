@@ -1,4 +1,5 @@
 <?php
+add_action('wp_enqueue_scripts', 'widerwp_framework_scripts', 1000);
 function widerwp_framework_scripts() {
 
     $path = get_template_directory_uri();
@@ -42,9 +43,19 @@ function widerwp_framework_scripts() {
     wp_enqueue_style('common-css', $path . widerwp_get_hashed_assets('scss/common.scss'), array(), '', 'all');
 }
 
-add_action('wp_enqueue_scripts', 'widerwp_framework_scripts', 1000);
 
 
+add_action('admin_enqueue_scripts', 'widerwp_admin_admin_js_css');
+function widerwp_admin_admin_js_css($hook) {
+    $path = get_template_directory_uri();
+    // echo '<pre style="margin:100px 0 0 240px;">';
+    // var_dump($hook);
+    // echo '</pre>';
+
+    if ($hook == 'theme-settings_page_icons-cheatsheet') {
+        wp_enqueue_style('admin-css', $path . widerwp_get_hashed_assets('scss/admin.scss'), array(), '', 'all');
+    }
+}
 
 
 
@@ -72,4 +83,49 @@ function widerwp_get_hashed_assets($real_file) {
     }
 
     return false;
+}
+
+
+/**
+ * Add type="module" for scripts that are ES modules (Parcel outputs ESM files).
+ * This inspects the enqueued script file on disk and, if it starts with an `import` statement,
+ * rewrites the script tag to include `type="module"` so browsers parse it as an ES module.
+ */
+// add_filter('script_loader_tag', 'widerwp_mark_module_scripts', 10, 3);
+function widerwp_mark_module_scripts($tag, $handle, $src) {
+    // Only act on scripts with a src
+    if (empty($src)) {
+        return $tag;
+    }
+
+    // Convert public URL to filesystem path inside the theme directory
+    $template_dir_uri = get_template_directory_uri();
+    $template_dir_path = get_template_directory();
+
+    if (strpos($src, $template_dir_uri) === 0) {
+        $relative = substr($src, strlen($template_dir_uri));
+        $file_path = $template_dir_path . $relative;
+
+        if (file_exists($file_path) && is_readable($file_path)) {
+            // Read first 128 bytes to check for `import` at top
+            $fh = fopen($file_path, 'r');
+            if ($fh) {
+                $start = fread($fh, 128);
+                fclose($fh);
+
+                // If it looks like an ES module (starts with import or export), mark it
+                if (preg_match('/^\s*(import|export)\b/', $start)) {
+                    // If tag already has type attribute, leave it alone
+                    if (stripos($tag, 'type=') !== false) {
+                        return $tag;
+                    }
+
+                    // inject type="module" right after <script
+                    $tag = preg_replace('/<script(\s+)/', '<script type="module" $1', $tag, 1);
+                }
+            }
+        }
+    }
+
+    return $tag;
 }

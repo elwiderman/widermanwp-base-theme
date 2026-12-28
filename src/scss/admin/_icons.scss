@@ -1,0 +1,46 @@
+.widerwp-admin {
+    &.cheatsheet {
+        font-family: Arial, Helvetica, sans-serif;
+        .content-block {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            .col {
+                flex: none;
+                width: calc(25% - 15px);
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                & > div {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: flex-start;
+                    align-items: center;
+                }
+                i {
+                    display: inline-flex;
+                    font-size: 22px;
+                    flex: none;
+                    width: 35px;
+                    background: transparent;
+                    height: unset;
+                    border: unset;
+                    border: none;
+                    transform: unset;
+                }
+                span {
+                    font-size: 15px;
+                    flex: 1 0;
+                }
+                input {
+                    flex: none;
+                    width: 100%;
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+}

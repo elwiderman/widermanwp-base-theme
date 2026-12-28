@@ -14,7 +14,8 @@
   "source": [
     "src/js/app.js",
     "src/js/home.js",
-    "src/scss/common.scss"
+    "src/scss/common.scss",
+    "src/scss/admin.scss"
   ],
   "keywords": [],
   "devDependencies": {

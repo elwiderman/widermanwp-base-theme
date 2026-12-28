@@ -76,3 +76,20 @@ function widerwp_add_default_value_to_image_field($field) {
         'name'			=> 'default_value',
     ));
 }
+
+add_filter('acf/load_field/name=icon_select', 'widerwp_acf_fetch_custom_icons');
+function widerwp_acf_fetch_custom_icons($field) {
+    $field['choices'] = array();
+
+    if (!function_exists('widerwp_icons')) {
+        return $field;
+    }
+
+    $icons = widerwp_icons();
+
+    foreach ($icons as $key => $icon) {
+        $field['choices'][$key] = $icon;
+    }
+
+    return $field;
+}

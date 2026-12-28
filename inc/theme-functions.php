@@ -246,3 +246,29 @@ if (function_exists('icl_object_id')) {
 
 
 
+// fetch the custom font icons 
+function widerwp_icons() {
+    // get the path to the json file in the theme
+    $json_file = get_template_directory() . '/assets/fonts/selection.json';
+
+    // read the file contents
+    $json_data = file_get_contents($json_file);
+
+    // decode json to php array (true for associative array)
+    $data = json_decode($json_data, true);
+
+    $icons = [];
+
+    // fetch the classes 
+    if (sizeof($data['icons']) > 0) :
+        foreach ($data['icons'] as $value) :
+            $icon = $value['properties']['name'];
+            $name = ucwords(str_replace('-', ' ', $icon));
+            $icons[$icon] = $name;
+        endforeach;
+    endif;
+
+    ksort($icons);
+
+    return $icons;
+}

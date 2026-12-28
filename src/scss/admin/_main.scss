@@ -1,0 +1,41 @@
+body {
+    background: #f0f0f1;
+}
+
+.container {
+    padding: 0 15px;
+    @include respond-to('s-desk') {
+        max-width: 100%;
+    }
+}
+
+
+.lity {
+    .lity-wrap {
+        .lity-container {
+            .lity-close {
+                top: 50px;
+                @include respond-to('s-desk') {
+                    top: 40px;
+                }
+            }
+            .lity-content {
+                video {
+                    max-width: 100vw;
+                    @include respond-to('s-desk') {
+                        max-width: 80vw;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes loader {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+@-webkit-keyframes loader {
+    from {-webkit-transform: rotate(0deg);}
+    to {-webkit-transform: rotate(360deg);}
+}
