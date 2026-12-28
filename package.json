@@ -1,7 +1,7 @@
 {
-  "name": "adhq-theme",
-  "version": "1.0.0",
-  "description": "Parcel bundler for the adhq theme",
+  "name": "widerman-wp-theme",
+  "version": "2.0.0",
+  "description": "Parcel bundler for the widerman wp theme",
   "main": "index.js",
   "author": "Ajasra Das (das.ajasra@gmail.com)",
   "license": "MIT",
@@ -14,7 +14,8 @@
   "source": [
     "src/js/app.js",
     "src/js/home.js",
-    "src/scss/common.scss"
+    "src/scss/common.scss",
+    "src/scss/admin.scss"
   ],
   "keywords": [],
   "devDependencies": {
@@ -45,6 +46,9 @@
   "parcelIgnore": [
     "assets/fonts/*"
   ],
+  "resolutions": {
+    "@lezer/lr": "1.3.14"
+  },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.3",

@@ -4,17 +4,20 @@
 */
 // calling custom nav walker for BS
 require_once('bs4navwalker.php');
+require_once('bs5navwalker.php');
 
 // Register menus
 register_nav_menus(
     array(
-        'main-nav'          => __('Main Menu', 'adhq'),
-        'footer-links'      => __('Footer Menu', 'adhq'),
-        'nav-cart'          => __('Nav Location for Cart', 'adhq'),
-        'nav-wishlist'      => __('Nav Location for Wishlist', 'adhq'),
+        'main-nav'          => __('Main Menu', 'widerwp'),
+        'footer-links'      => __('Footer Menu', 'widerwp'),
+        'nav-cart'          => __('Nav Location for Cart', 'widerwp'),
+        'nav-wishlist'      => __('Nav Location for Wishlist', 'widerwp'),
     )
 );
 
+
+// the bs5 navawalker also supports icons
 function main_menu() {
     wp_nav_menu(
         array(
@@ -24,7 +27,7 @@ function main_menu() {
             'theme_location' => 'main-nav',
             'depth'         => 5,
             'fallback_cb'   => 'bs4navwalker::fallback',
-            'walker'        => new bs4navwalker()
+            'walker'        => new Bootstrap5_Collapse_Walker()
         )
     );
 }

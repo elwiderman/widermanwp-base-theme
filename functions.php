@@ -28,3 +28,6 @@ require_once(get_template_directory().'/inc/cf7-functions.php');
 
 // Cpt
 require_once(get_template_directory().'/inc/cpt.php');
+
+// admin pages
+require_once(get_template_directory().'/inc/admin-pages.php');

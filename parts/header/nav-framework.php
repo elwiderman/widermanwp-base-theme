@@ -2,4 +2,9 @@
 // the partial for the header section
 ?>
 
-<header>The header html goes here</header>
+<header>
+    
+    <nav>
+        <?php main_menu();?>
+    </nav>
+</header>
