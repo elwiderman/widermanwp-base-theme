@@ -288,32 +288,6 @@
             "bidirectional_target": []
         },
         {
-            "key": "field_661ecea85dfc2",
-            "label": "Error Image",
-            "name": "error_img",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "",
-            "allow_in_bindings": 1,
-            "preview_size": "woocommerce_gallery_thumbnail"
-        },
-        {
             "key": "field_661519a7c9dbf",
             "label": "Theme Color Palette",
             "name": "theme_color_palette_repeater",
@@ -376,7 +350,10 @@
                     "default_value": "",
                     "enable_opacity": 0,
                     "return_format": "string",
-                    "parent_repeater": "field_661519a7c9dbf"
+                    "parent_repeater": "field_661519a7c9dbf",
+                    "custom_palette_source": "",
+                    "palette_colors": "",
+                    "show_color_wheel": true
                 }
             ]
         },
@@ -440,6 +417,32 @@
             "selected": 0
         },
         {
+            "key": "field_661ecea85dfc2",
+            "label": "Error Image",
+            "name": "error_img",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 1,
+            "preview_size": "woocommerce_gallery_thumbnail"
+        },
+        {
             "key": "field_661ecee15dfc3",
             "label": "Error Title",
             "name": "error_title_text",
@@ -500,5 +503,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1737073258
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1798474144
 }

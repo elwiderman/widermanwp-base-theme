@@ -2,8 +2,8 @@
 /* generic functions for the theme */
 
 /* add excerpt to pages */
-add_action('init', 'adhq_add_excerpts_to_pages');
-function adhq_add_excerpts_to_pages() {
+add_action('init', 'widerwp_add_excerpts_to_pages');
+function widerwp_add_excerpts_to_pages() {
     add_post_type_support('page', 'excerpt');
 }
 
@@ -13,8 +13,8 @@ function adhq_add_excerpts_to_pages() {
 
 
 /* post format */
-add_action('after_setup_theme', 'adhq_remove_post_formats', 100);
-function adhq_remove_post_formats() {
+add_action('after_setup_theme', 'widerwp_remove_post_formats', 100);
+function widerwp_remove_post_formats() {
     remove_theme_support('post-formats');
     add_theme_support('post-thumbnails');
     add_theme_support('woocommerce');
@@ -25,21 +25,21 @@ function adhq_remove_post_formats() {
 
 
 /* custom backend footer */
-add_filter('admin_footer_text', 'adhq_custom_admin_footer');
-function adhq_custom_admin_footer() {
-    _e('<span id="footer-thankyou">Developed by <a href="https://www.linkedin.com/in/ajasra/" target="_blank">El Widerman</a></span>', 'adhq');
+add_filter('admin_footer_text', 'widerwp_custom_admin_footer');
+function widerwp_custom_admin_footer() {
+    _e('<span id="footer-thankyou">Developed by <a href="https://www.linkedin.com/in/ajasra/" target="_blank">El Widerman</a></span>', 'widerwp');
 }
 
 
 /* quick image path */
-function adhq_image($name) {
+function widerwp_image($name) {
     $path = get_bloginfo('template_directory') . '/assets/images/' . $name;
     return $path;
 }
 
 
 /* adding favicon to admin pages */
-function adhq_add_favicon() {
+function widerwp_add_favicon() {
     $favicon    = get_field('admin_favicon_img', 'option');
     if ($favicon) :
         echo "<link rel='shortcut icon' type='image/x-icon' href='{$favicon['url']}'/>";
@@ -49,7 +49,7 @@ function adhq_add_favicon() {
 
 
 /* adding custom logo to wp login page */
-function adhq_login_logo() { 
+function widerwp_login_logo() { 
     $logo = get_field('logo_img', 'option');
     ?>
     <style type="text/css">
@@ -66,15 +66,15 @@ function adhq_login_logo() {
         }
     </style>
 <?php }
-add_action( 'login_enqueue_scripts', 'adhq_login_logo' );
+add_action( 'login_enqueue_scripts', 'widerwp_login_logo' );
 
 // need to make sure that function runs when you're on the login page and admin pages
-add_action('login_head', 'adhq_add_favicon');
-add_action('admin_head', 'adhq_add_favicon');
+add_action('login_head', 'widerwp_add_favicon');
+add_action('admin_head', 'widerwp_add_favicon');
 
 
 /* get placeholder image */
-function adhq_placeholder_src($size) {
+function widerwp_placeholder_src($size) {
     if (class_exists('ACF')) {
         $thumb      = get_field('placeholder_img', 'option');
         $thumb_size = ($size) ? $size : 'thumbnail';
@@ -100,8 +100,8 @@ function image($name) {
 
 
 // prevent pages from being displayed in the search results
-add_action('pre_get_posts', 'adhq_exclude_posts_from_search');
-function adhq_exclude_posts_from_search( $query ) {
+add_action('pre_get_posts', 'widerwp_exclude_posts_from_search');
+function widerwp_exclude_posts_from_search( $query ) {
     if (get_field('exclude_posts_from_search_post', 'option')) :
         if ($query->is_search && $query->is_main_query()) :
             $query->set('post__not_in', get_field('exclude_posts_from_search_post', 'option'));
@@ -111,13 +111,13 @@ function adhq_exclude_posts_from_search( $query ) {
 
 
 /* move yoast metaboxes to bottom */
-add_filter('wpseo_metabox_prio', 'adhq_yoast_metabox_to_have_low_priority', 10);
-function adhq_yoast_metabox_to_have_low_priority() {
+add_filter('wpseo_metabox_prio', 'widerwp_yoast_metabox_to_have_low_priority', 10);
+function widerwp_yoast_metabox_to_have_low_priority() {
     return 'low';
 }
 
 /* get vimeo video id */
-function adhq_vimeo_id($video) {
+function widerwp_vimeo_id($video) {
     $regs = array();
     $video_id = '';
     if (preg_match('%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im', $video, $regs)) {
@@ -127,20 +127,20 @@ function adhq_vimeo_id($video) {
 }
 
 /* get youtube video id */
-function adhq_youtube_id($video) {
+function widerwp_youtube_id($video) {
     preg_match("/^(?:http(?:s)?:\/\/)?(?:www\.)?(?:m\.)?(?:youtu\.be\/|youtube\.com\/(?:(?:watch)?\?(?:.*&)?v(?:i)?=|(?:embed|v|vi|user)\/))([^\?&\"'>]+)/", $video, $matches);
     $video_id = $matches[1];
     return $video_id;
 }
 
 /* return video url and type for embeding */
-function adhq_return_oembed_url_type($video) {
+function widerwp_return_oembed_url_type($video) {
     if (strpos($video, 'vimeo') !== false) :
-        $video_id = adhq_vimeo_id($video);
+        $video_id = widerwp_vimeo_id($video);
         $video_embed = 'https://player.vimeo.com/video/' . $video_id . '?background=0&loop=1&autopause=0&muted=1';
         $video_type = 'vimeo';
     else :
-        $video_id = adhq_youtube_id($video);
+        $video_id = widerwp_youtube_id($video);
         $video_embed = 'https://www.youtube.com/embed/' . $video_id . '?rel=0&controls=1&showinfo=0&iv_load_policy=3&modestbranding=1&mute=1&autoplay=1&loop=1';
         $video_type = 'youtube';
     endif;
@@ -157,8 +157,8 @@ function adhq_return_oembed_url_type($video) {
     add custom color palette to the block editor and front end 
     ref: https://www.wpdiaries.com/gutenberg-color-palette/    
 */
-add_action('after_setup_theme', 'adhq_add_custom_theme_color_palette');
-function adhq_add_custom_theme_color_palette() {
+add_action('after_setup_theme', 'widerwp_add_custom_theme_color_palette');
+function widerwp_add_custom_theme_color_palette() {
     // try to get the current theme default color palette
     $default_color_palette  = current((array)get_theme_support('editor-color-palette'));
 
@@ -194,9 +194,9 @@ function adhq_add_custom_theme_color_palette() {
     endif;
 }
 // add the css to admin_head and wp_head the corresponding styles
-add_action('wp_head', 'adhq_custom_color_palette_css');
-add_action('admin_head', 'adhq_custom_color_palette_css');
-function adhq_custom_color_palette_css() {
+add_action('wp_head', 'widerwp_custom_color_palette_css');
+add_action('admin_head', 'widerwp_custom_color_palette_css');
+function widerwp_custom_color_palette_css() {
     // if the repeater has info add the relevant css
     if (have_rows('theme_color_palette_repeater', 'option')) :
         echo "<style type='text/css' media='all'>";
@@ -229,7 +229,7 @@ if (function_exists('icl_object_id')) {
     });
     
     // returns the current language elements
-    function adhq_wpml_current_lang() {
+    function widerwp_wpml_current_lang() {
         $languages = icl_get_languages('skip_missing=0');
         $curr_lang = array();
         if (!empty($languages)) :
